@@ -107,6 +107,11 @@ def cmd_decide(a):
             return 0
         print("No blocked install is waiting for a decision.")
         return 1
+    allowed = decisions.allowed_actions(events, target["command_id"])
+    if action not in allowed:
+        print(f"Can't {a.cmd}: {target['package']} doesn't exist, so it can't be installed. "
+              f"Use: {' or '.join({'change': 'change', 'block': 'keep'}[x] for x in allowed)}")
+        return 1
     rec = decisions.record(target["command_id"], action, source="cli")
     print(f"{decisions.ACTIONS[rec['action']]}: {target['package']}  ({target['command'][:80]})")
     return 0
@@ -169,7 +174,11 @@ def cmd_install_hook(a):
     if APP_SRC.resolve() != app.resolve():
         if app.exists():
             shutil.rmtree(app)
-        shutil.copytree(APP_SRC, app, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "tests"))
+        # only what the app needs to run (not .git, docs or tests)
+        shutil.copytree(APP_SRC / "pkgcatch", app / "pkgcatch", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for f in ("pkgcatch.py", "README.md", "LICENSE"):
+            if (APP_SRC / f).exists():
+                shutil.copy2(APP_SRC / f, app / f)
     entry = (app / "pkgcatch.py").as_posix()
     py = Path(sys.executable).as_posix()
     command = f'"{py}" "{entry}" hook'

@@ -102,6 +102,8 @@ def run() -> int:
             action = action if action in ("change", "block") else "change"
             decision = decisions.record(cid, action, source="timeout" if wait_s >= 3 else "no dashboard")
         action = decision["action"]
+        if action not in decisions.allowed_actions(result["events"], cid):
+            action = "block"  # e.g. override on a package that doesn't exist
 
         if action in ("override", "always"):
             note = " and added it to the allowlist" if action == "always" else " for this one command"

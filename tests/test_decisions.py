@@ -70,7 +70,10 @@ def case(name, command, answer, via, expect_deny, expect_text):
 
 
 results = [
-    case("O override once (dashboard key)", "pip install reqeusts", "override", "dashboard", False, "overrode"),
+    case("O override once (dashboard key)", "npm install event-stream@3.3.6", "override", "dashboard", False, "overrode"),
+    case("O on a missing package", "pip install pkgcatch-missing-demo-1", "override", "dashboard", False, "overrode"),
+    case("C on a missing package", "pip install pkgcatch-missing-demo-3", "change", "dashboard", True, "chose CHANGE"),
+    case("B on a missing package", "pip install pkgcatch-missing-demo-4", "block", "dashboard", True, "keep it blocked"),
     case("C change (dashboard key)", "pip install reqeusts", "change", "dashboard", True, "safer, more trusted"),
     case("B keep blocked (dashboard key)", "npm i crossenv", "block", "dashboard", True, "keep it blocked"),
     case("change via CLI", "npm i crossenv", "change", "cli", True, "chose CHANGE"),

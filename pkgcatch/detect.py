@@ -40,7 +40,22 @@ def _tokenize(seg: str) -> list[str]:
         toks = shlex.split(seg, posix=False)
     except ValueError:
         toks = seg.split()
-    return [t[1:-1] if len(t) >= 2 and t[0] == t[-1] and t[0] in "'\"" else t for t in toks]
+    toks = [t[1:-1] if len(t) >= 2 and t[0] == t[-1] and t[0] in "'\"" else t for t in toks]
+    # drop shell redirections: 2>&1, >out.txt, 2>/dev/null, > file, *>$null ...
+    out, skip = [], False
+    for t in toks:
+        if skip:
+            skip = False
+            continue
+        if _REDIRECT_TOK.match(t):
+            skip = _REDIRECT_OP_ONLY.match(t) is not None  # bare ">" / "2>": the next token is the target
+            continue
+        out.append(t)
+    return out
+
+
+_REDIRECT_TOK = re.compile(r"^(\d|\*|&)?(>>?|<)")
+_REDIRECT_OP_ONLY = re.compile(r"^(\d|\*|&)?(>>?|<)$")
 
 
 def _exe(tok: str) -> str:

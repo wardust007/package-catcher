@@ -17,6 +17,20 @@ ACTIONS = {
     "block": "Keep blocked",
 }
 DECISIONS = store.HOME / "decisions"
+KEYS = {"override": "O", "always": "A", "change": "C", "block": "B"}
+SHORT = {"override": "override once", "always": "always allow", "change": "change to a safer package",
+         "block": "block it"}
+# Block reasons that offer only Change or Block (none right now: every block gets all four keys).
+NO_OVERRIDE: set = set()
+
+
+def allowed_actions(events: list, command_id: str) -> list[str]:
+    """Which answers make sense for this blocked command."""
+    codes = {f["code"] for e in events if e.get("command_id") == command_id and e.get("verdict") == "blocked"
+             for f in e.get("findings", []) if f["severity"] == "block" and f["code"] != "HELD"}
+    if codes & NO_OVERRIDE:
+        return ["change", "block"]
+    return ["override", "always", "change", "block"]
 
 
 def record(command_id: str, action: str, source: str) -> dict:

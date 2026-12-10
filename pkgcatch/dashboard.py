@@ -19,6 +19,7 @@ BADGE = {"blocked": " BLOCKED ", "warned": " WARNED  ", "allowed": " ALLOWED "}
 DECIDED_BADGE = {"override": (" OVERRODE", MAG + BOLD), "always": (" ALLOWED+", MAG + BOLD),
                  "change": (" CHANGED ", BLU + BOLD), "block": (" BLOCKED ", RED + BOLD)}
 HOTKEYS = {"o": "override", "a": "always", "c": "change", "b": "block", "k": "block"}
+KEY_COLOR = {"override": MAG, "always": MAG, "change": BLU, "block": RED}
 
 
 def split(records: list):
@@ -145,13 +146,16 @@ def frame(events: list, width: int, height: int | None, flt: str, cfg: dict, liv
         left = max(0, int(e["awaiting_until"] - time.time()))
         name = e["package"] + (f"@{e['version']}" if e.get("version") else "")
         flash = INV if int(time.time() * 2) % 2 else ""
-        more = f"   (+{len(waiting) - 1} more waiting)" if len(waiting) > 1 else ""
-        add((" ⚠ DECISION NEEDED ", flash + RED + BOLD), (f"  {e.get('agent', '?')} wants ", ""), (name, BOLD),
-            (f"  ({e['ecosystem']})", GRY), (f"   {left}s left → {cfg.get('on_timeout', 'change')}{more}", YEL))
-        add(("   why: ", RED), (e.get("reason", ""), ""))
-        add(("   ", ""), (" O ", INV + MAG + BOLD), (" override once   ", ""), (" A ", INV + MAG + BOLD),
-            (" always allow   ", ""), (" C ", INV + BLU + BOLD), (" change → find a safer alternative   ", ""),
-            (" B ", INV + RED + BOLD), (" keep blocked", ""))
+        more = f"   +{len(waiting) - 1} more" if len(waiting) > 1 else ""
+        code = next((f["code"] for f in e.get("findings", []) if f["severity"] == "block" and f["code"] != "HELD"),
+                    "HELD")
+        add((" ⚠ BLOCKED ", flash + RED + BOLD), ("  ", ""), (name, BOLD),
+            (f"   {e['ecosystem']} · {e.get('agent', '?')}", GRY), (f"   {left}s{more}", YEL))
+        add(("   ", ""), (LABELS.get(code, code), RED))
+        keys = []
+        for act in decisions.allowed_actions(events, e["command_id"]):
+            keys += [(f" {decisions.KEYS[act]} ", INV + KEY_COLOR[act] + BOLD), (f" {decisions.SHORT[act]}   ", "")]
+        add(("   ", ""), *keys, (f"no answer → {cfg.get('on_timeout', 'change')}", GRY))
         rule()
     elif toast:
         add(("   " + toast, CYN + BOLD))
@@ -268,10 +272,7 @@ def frame(events: list, width: int, height: int | None, flt: str, cfg: dict, liv
             rows.append(line(("", "")))
         rows = rows[: height - footer_rows]
         rule()
-        keys = [(" O", BOLD), ("/", GRY), ("A", BOLD), ("/", GRY), ("C", BOLD), ("/", GRY), ("B", BOLD),
-                (" answer   " if waiting else " (when asked)  ", GRY)]
-        if not waiting:
-            keys += [("A", BOLD), (" allow last block   ", GRY)]
+        keys = [(" press a key shown above   ", YEL + BOLD)] if waiting else [(" A", BOLD), (" allow last block   ", GRY)]
         add(*keys, ("F", BOLD), (" filter   ", GRY), ("L", BOLD), (" open log   ", GRY), ("Q", BOLD), (" quit", GRY))
     return [render_line(r, W) for r in rows]
 
@@ -295,6 +296,10 @@ def _answer(key: str, events: list, decided: dict) -> str:
     waiting = decisions.pending(events, decided)
     if waiting:
         e = waiting[0]
+        allowed = decisions.allowed_actions(events, e["command_id"])
+        if action not in allowed:
+            return (f"{key.upper()} isn't an option here: {e['package']} doesn't exist. "
+                    f"Press {' or '.join(decisions.KEYS[a] for a in allowed)}")
         rec = decisions.record(e["command_id"], action, source="dashboard")
         return f"{decisions.ACTIONS[rec['action']]}: {e['package']}"
     if action == "always":  # nothing waiting: allowlist the most recent block so the agent can retry
