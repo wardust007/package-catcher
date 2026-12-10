@@ -1,67 +1,184 @@
-# Package Catcher
+<div align="center">
 
-Watches every package an AI agent installs or downloads, blocks the risky ones, and shows it all
-live in a terminal dashboard that opens by itself the first time something is caught.
+# 🛡️ Package Catcher
 
-Pure Python 3.9+ standard library. No dependencies.
+**See every package your AI agent installs. Block the dangerous ones. Decide with one key.**
+
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
+[![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](#)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](#how-it-works)
+
+[Website](https://wardust007.github.io/package-catcher/) · [Quick start](#-quick-start) · [Dashboard keys](#-when-something-is-blocked) · [What it catches](#-what-it-catches)
+
+<img src="docs/dashboard.svg" alt="Package Catcher live dashboard" width="900">
+
+</div>
+
+AI coding agents install packages all the time: `npm install`, `pip install`, `curl … | bash`.
+One typo, one made-up package name or one compromised release is enough to run an attacker's code on your machine.
+
+Package Catcher sits between the agent and your shell. It checks every install **before it runs**,
+blocks the risky ones, and shows everything live in a terminal dashboard that **opens by itself**.
+
+---
+
+## 🚀 Quick start
+
+You need **Python 3.9+** (nothing else to install).
+
+```bash
+git clone https://github.com/wardust007/package-catcher.git
+cd package-catcher
+python pkgcatch.py install-hook
+```
+
+That's it. New Claude Code sessions are now protected. The dashboard pops up the first time an agent installs something.
+
+> On macOS / Linux use `python3` instead of `python`.
+
+**Try it without an agent:**
+
+```bash
+python pkgcatch.py demo --open
+```
+
+---
+
+## ⌨️ When something is blocked
+
+The agent pauses and the dashboard flashes **DECISION NEEDED** with a countdown. Press one key:
+
+| Key | Choice | What happens |
+|:---:|---|---|
+| **O** | Override once | The install runs this one time |
+| **A** | Always allow | The install runs, and the package is added to your allowlist |
+| **C** | Change | Not installed. The agent is told to find a **safer, more trusted alternative** and install that instead (checked again) |
+| **B** | Keep blocked | Not installed. The agent stops and asks you what to do |
+
+No answer within 45 seconds → **Change** (you can switch this to *Keep blocked*).
+Not at the dashboard? Run `override`, `always`, `change` or `keep` from any terminal.
+
+Other dashboard keys: **F** filter · **L** open the log · **Q** quit.
+
+---
+
+## 🔍 What it catches
+
+| 🚫 Blocked | ⚠️ Warned (allowed, but flagged) |
+|---|---|
+| Known malicious packages and compromised versions (`crossenv`, `event-stream@3.3.6`, `chalk@5.6.1`…) | Global or admin/`sudo` installs |
+| Typosquats of popular packages (`reqeusts` instead of `requests`) | Packages less than 30 days old |
+| Names that don't exist on the registry: hallucinated by the AI, waiting to be registered by an attacker | Packages that run scripts while installing (`postinstall`) |
+| Brand-new packages (first published under 3 days ago) | `--extra-index-url` (dependency confusion) and custom registries |
+| Scripts piped straight into a shell: `curl … \| bash`, `irm … \| iex` | Installs from git URLs and direct installer downloads |
+| Registries over plain `http` | Deprecated or yanked packages |
+| The agent trying to change Package Catcher itself | |
+
+**Package managers it understands:** npm, pnpm, yarn, bun, npx · pip, uv, uvx, pipx, poetry, pdm, conda ·
+cargo · go · gem · composer · dotnet / NuGet · PowerShell `Install-Module` · winget, choco, scoop, brew, apt ·
+`curl` / `wget` / `Invoke-WebRequest` downloads of installers and archives.
+
+---
 
 ## How it works
 
-1. A Claude Code `PreToolUse` hook runs before every Bash / PowerShell command (and Write/Edit, for tamper checks).
-2. The command is parsed for installs: npm, pnpm, yarn, bun, npx, pip, uv, uvx, pipx, poetry, pdm, conda,
-   cargo, go, gem, composer, dotnet/NuGet, Install-Module, winget, choco, scoop, brew, apt…, plus
-   `curl`/`wget`/`iwr` downloads of installers and archives.
-3. Each package is checked; the verdict is **allowed**, **warned** (allowed and flagged) or **blocked** (the agent's command is denied, with the reason).
-4. Every caught package is appended to `~/.package-catcher/events.jsonl`; the dashboard tails that file.
+1. **The agent runs a command.** Claude Code calls Package Catcher first (a `PreToolUse` hook).
+2. **Is it an install or a download?** If not, the command runs right away (about 0.15 s of overhead).
+3. **Offline checks:** known-malware list, typosquats, `curl | bash`, risky flags (global, plain http, extra indexes).
+4. **Registry check** (npm, PyPI, crates.io): does the package exist, how old is it, does it run install scripts, is it deprecated?
+5. **Verdict:** *allowed* and *warned* installs run; *blocked* ones wait for your **O / A / C / B**.
+6. **Every result** is written to `~/.package-catcher/events.jsonl`, which the live dashboard follows.
 
-| Blocks | Warns |
+- **Private:** only the package name is sent, to the public registry. Popular packages skip the network entirely.
+- **Fails open:** if Package Catcher itself breaks, your agent's command runs and the error goes to `~/.package-catcher/errors.log`.
+- **Tamper-proof against the agent:** commands that change the allowlist, the mode or Package Catcher's files are blocked. Only you can do that.
+
+---
+
+## 🧰 Commands
+
+Run from the cloned folder (or from `~/.package-catcher/app` after installing).
+
+| Command | What it does |
 |---|---|
-| Known malicious packages / compromised versions | Global or sudo/admin installs |
-| Typosquats of popular packages (`reqeusts`, `crossenv`) | Packages younger than 30 days |
-| Names that don't exist on the registry (hallucinated / slopsquatting) | npm install scripts (`postinstall` …) |
-| Packages first published < 3 days ago | `--extra-index-url` (dependency confusion), custom registries |
-| `curl … \| bash`, `irm … \| iex` and similar | Installs from git / URLs, direct installer downloads |
-| Plain-http registries | Deprecated / yanked packages |
-| The agent trying to change Package Catcher itself | |
+| `python pkgcatch.py watch` | Open the live dashboard |
+| `python pkgcatch.py stats` | Print the dashboard once |
+| `python pkgcatch.py override` / `always` / `change` / `keep` | Answer the block that's waiting |
+| `python pkgcatch.py allow <name>` | Always allow a package (`npm:name`, `pypi:name` or just `name`) |
+| `python pkgcatch.py block <name>` | Always block a package |
+| `python pkgcatch.py mode monitor` | Log everything, block nothing (`mode enforce` to switch back) |
+| `python pkgcatch.py check "pip install foo"` | Check a command by hand. Exit code `2` = blocked |
+| `python pkgcatch.py config` | Show settings (`config <key> <value>` to change one) |
+| `python pkgcatch.py reset` | Start the counters from zero (the old log is kept) |
+| `python pkgcatch.py demo --open` | Feed sample installs through, to see the dashboard |
+| `python pkgcatch.py uninstall-hook` | Remove the hook from Claude Code |
 
-Registry checks (npm, PyPI, crates.io) only send the package name, are cached for 6 h, and fail open.
-Well-known packages skip the network entirely.
+<details>
+<summary><b>Tip: make a short <code>pkgcatch</code> command</b></summary>
 
-## Override or change a block
+PowerShell (add to your `$PROFILE`):
 
-When something is blocked, the agent waits (45 s by default) while the dashboard flashes
-**DECISION NEEDED** with a countdown. Press a key:
-
-| Key | What happens |
-|---|---|
-| **O** | Override once: the command runs (through Claude Code's normal permission prompt) |
-| **A** | Always allow: same, and the package is added to the allowlist |
-| **C** | Change: denied, and the agent is told to find a safer, more trusted alternative (stdlib or a well-established package from the official registry) and install that instead, which gets checked again |
-| **B** | Keep blocked: denied, and the agent is told to stop and ask you |
-
-No answer in time → `on_timeout` (default `change`). If the dashboard isn't open, the default applies at once.
-The same choices work from any terminal: `pkgcatch override`, `always`, `change`, `keep`.
-With nothing waiting, **A** allowlists the most recent block so the agent can simply retry.
-
-Agents can't answer for you: commands that run these, or that edit `~/.package-catcher`, are blocked as tampering.
-
-## Commands
-
+```powershell
+function pkgcatch { python "$HOME\.package-catcher\app\pkgcatch.py" @args }
 ```
-python pkgcatch.py install-hook      # copy app to ~/.package-catcher/app and register the Claude Code hook
-python pkgcatch.py watch             # live dashboard (O/A/C/B decide, F filter, L open log, Q quit)
-python pkgcatch.py override | always | change | keep   # answer the waiting block from any terminal
-python pkgcatch.py stats             # print the dashboard once
-python pkgcatch.py check "pip install foo" --agent cursor   # exit 2 if blocked: use from other agents' hooks
-python pkgcatch.py allow foo         # or npm:foo / pypi:foo
-python pkgcatch.py block foo
-python pkgcatch.py mode monitor      # log only, never block   (mode enforce to switch back)
-python pkgcatch.py config online_checks false
-python pkgcatch.py reset             # zero the counters (old log kept)
-python pkgcatch.py demo --open       # feed sample installs through, to see the dashboard
+
+bash / zsh (add to `~/.bashrc` or `~/.zshrc`):
+
+```bash
+alias pkgcatch='python3 ~/.package-catcher/app/pkgcatch.py'
+```
+
+Then just `pkgcatch watch`, `pkgcatch allow left-pad`, …
+</details>
+
+---
+
+## ⚙️ Settings
+
+Stored in `~/.package-catcher/config.json`. Change with `python pkgcatch.py config <key> <value>`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `mode` | `enforce` | `enforce` blocks; `monitor` only logs |
+| `online_checks` | `true` | Ask npm / PyPI / crates.io whether a package exists, its age, install scripts |
+| `auto_open_dashboard` | `true` | Open the dashboard the first time something is caught |
+| `decision_wait_seconds` | `45` | How long a blocked agent waits for your O / A / C / B |
+| `on_timeout` | `change` | What happens with no answer: `change` or `block` |
+| `block_new_packages_days` | `3` | Block packages younger than this |
+| `warn_new_packages_days` | `30` | Warn on packages younger than this |
+| `allowlist` / `blocklist` | `[]` | Package names, optionally `ecosystem:name` |
+
+---
+
+## 🤖 Other agents (Cursor, Codex, …)
+
+Claude Code is hooked in automatically. For any other tool that can run a command before a shell command,
+call the checker and treat exit code `2` as "blocked":
+
+```bash
+python ~/.package-catcher/app/pkgcatch.py check "<the command>" --agent cursor
+```
+
+Everything still shows up in the same dashboard.
+
+---
+
+## 🧪 Tests
+
+```bash
+python tests/test_cases.py       # 48 detection cases (real registry lookups)
+python tests/test_decisions.py   # drives the real hook through every O / A / C / B path
+```
+
+## Uninstall
+
+```bash
 python pkgcatch.py uninstall-hook
-python tests/test_cases.py           # 42 detection cases (uses a temp data folder)
-python tests/test_decisions.py       # drives the real hook through every O/A/C/B path
 ```
 
-`--home DIR` (or `PKGCATCH_HOME`) points everything at a different data folder.
+Your log and settings stay in `~/.package-catcher` (delete the folder to remove them too).
+
+## License
+
+[MIT](LICENSE)

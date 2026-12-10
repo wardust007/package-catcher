@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package Catcher: guard what your AI agent installs</title>
+<meta name="description" content="See every package your AI coding agent installs. Block typosquats, hallucinated names, malware and curl|bash. Decide with one key.">
+<meta property="og:title" content="Package Catcher">
+<meta property="og:description" content="See every package your AI agent installs. Block the dangerous ones. Decide with one key.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #11171f; --panel2: #161d27; --line: #232c38;
+    --text: #e6edf3; --muted: #8b98a8; --cyan: #22d3ee; --green: #4ade80;
+    --yellow: #facc15; --red: #f87171; --blue: #60a5fa; --mag: #e879f9;
+    --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: var(--mono); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(11,15,20,.85); backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  nav .brand { font-weight: 700; color: var(--text); display: flex; gap: 8px; align-items: center; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 40px; text-align: center; }
+  .pill { display: inline-block; font: 13px var(--mono); color: var(--green); border: 1px solid #1f3b2a;
+          background: #0f1f16; padding: 4px 12px; border-radius: 99px; margin-bottom: 22px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; }
+  h1 .hl { color: var(--cyan); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px;
+         font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--panel2); }
+  .btn:hover { text-decoration: none; border-color: #3a4656; }
+  .btn.primary { background: var(--cyan); color: #04212a; border-color: var(--cyan); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .shot { margin: 48px auto 0; max-width: 980px; border-radius: 12px; overflow: hidden;
+          box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px var(--line); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 700px; }
+
+  .threats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .threat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .threat code { display: block; font-size: 14px; background: #0a0d12; border: 1px solid var(--line);
+                 border-radius: 8px; padding: 10px 12px; margin: 12px 0; color: var(--text); }
+  .threat code b { color: var(--red); font-weight: 600; }
+  .threat h3 { margin: 0; font-size: 17px; }
+  .threat p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .key { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .cap { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 9px;
+         font: 700 22px var(--mono); color: #0b0f14; margin-bottom: 14px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+  .key h3 { margin: 0 0 6px; font-size: 17px; }
+  .key p { margin: 0; color: var(--muted); font-size: 15px; }
+  .note { margin-top: 20px; color: var(--muted); font-size: 15px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .list { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .list h3 { margin: 0 0 12px; font-size: 18px; display: flex; gap: 10px; align-items: center; }
+  .list ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .list li { margin: 6px 0; }
+  .list li code { color: var(--text); font-size: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .steps { counter-reset: s; display: grid; gap: 14px; max-width: 760px; }
+  .step { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+  .step::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+                  background: var(--panel2); border: 1px solid var(--line); font: 700 17px var(--mono); color: var(--cyan); }
+  .step h3 { margin: 8px 0 2px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .term { background: #0a0d12; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-width: 760px; }
+  .term .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--panel2);
+               border-bottom: 1px solid var(--line); }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .term .bar span { margin-left: 8px; color: var(--muted); font-size: 13px; }
+  .term .bar button { margin-left: auto; font: 13px var(--sans); color: var(--text); background: transparent;
+                      border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .term .bar button:hover { border-color: #3a4656; }
+  .term pre { margin: 0; padding: 18px 20px; font-size: 15px; line-height: 1.8; overflow-x: auto; }
+  .term .c { color: var(--muted); }
+  .term .p { color: var(--green); user-select: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 14px var(--mono); padding: 6px 12px; border-radius: 99px; background: var(--panel);
+          border: 1px solid var(--line); color: var(--text); }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px;
+            margin-bottom: 10px; max-width: 820px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .threats, .cols { grid-template-columns: 1fr; }
+    .keys { grid-template-columns: 1fr 1fr; }
+    nav .links a:not(.gh) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">🛡️ Package Catcher</a>
+    <div class="links">
+      <a href="#keys">Decide</a>
+      <a href="#catches">What it catches</a>
+      <a href="#start">Quick start</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/wardust007/package-catcher">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">● free · open source · no dependencies</span>
+    <h1>See every package your <span class="hl">AI agent</span> installs.</h1>
+    <p class="lead">Package Catcher checks every <code>npm install</code>, <code>pip install</code> and <code>curl | bash</code>
+      before it runs, blocks the dangerous ones, and lets you decide with one key in a live terminal dashboard.</p>
+    <div class="cta">
+      <a class="btn primary" href="#start">Get started</a>
+      <a class="btn" href="https://github.com/wardust007/package-catcher">★ View on GitHub</a>
+    </div>
+    <div class="shot"><img src="dashboard.svg" alt="The Package Catcher dashboard: counters for caught, allowed, warned and blocked installs, reasons, and a live feed"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>One bad install is all it takes</h2>
+    <p class="sub">Agents install packages fast and without looking twice. These are the mistakes attackers wait for.</p>
+    <div class="threats">
+      <div class="threat">
+        <h3>A typo</h3>
+        <code>pip install <b>reqeusts</b></code>
+        <p>Typosquats copy popular names with one letter off, and run their payload the moment they install.</p>
+      </div>
+      <div class="threat">
+        <h3>A made-up name</h3>
+        <code>npm install <b>react-auth-helper-pro</b></code>
+        <p>AI models invent package names. Attackers register them ("slopsquatting") and wait.</p>
+      </div>
+      <div class="threat">
+        <h3>A poisoned release</h3>
+        <code>npm install <b>event-stream@3.3.6</b></code>
+        <p>Even trusted packages get hijacked. Known bad versions are blocked by name and version.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap">
+    <h2>Blocked? Decide with one key.</h2>
+    <p class="sub">The agent pauses, the dashboard flashes <b>DECISION NEEDED</b> with a countdown, and you press:</p>
+    <div class="keys">
+      <div class="key"><span class="cap" style="background:var(--mag)">O</span><h3>Override once</h3><p>Let this install run, just this time.</p></div>
+      <div class="key"><span class="cap" style="background:var(--mag)">A</span><h3>Always allow</h3><p>Let it run and add it to your allowlist.</p></div>
+      <div class="key"><span class="cap" style="background:var(--blue)">C</span><h3>Change</h3><p>The agent finds a safer, more trusted alternative and installs that instead.</p></div>
+      <div class="key"><span class="cap" style="background:var(--red)">B</span><h3>Keep blocked</h3><p>Nothing installs. The agent stops and asks you.</p></div>
+    </div>
+    <p class="note">No answer in 45 seconds? It picks <b>Change</b> for you. Away from the dashboard? Type
+      <code>override</code>, <code>always</code>, <code>change</code> or <code>keep</code> in any terminal.</p>
+  </div>
+</section>
+
+<section id="catches">
+  <div class="wrap">
+    <h2>What it catches</h2>
+    <p class="sub">Offline checks run instantly. Registry checks ask npm, PyPI or crates.io, sending only the package name.</p>
+    <div class="cols">
+      <div class="list">
+        <h3><span class="dot" style="background:var(--red)"></span>Blocked</h3>
+        <ul>
+          <li>Known malicious packages and compromised versions</li>
+          <li>Typosquats of popular packages</li>
+          <li>Names that don't exist on the registry (hallucinated)</li>
+          <li>Packages published less than 3 days ago</li>
+          <li>Scripts piped into a shell: <code>curl … | bash</code>, <code>irm … | iex</code></li>
+          <li>Registries over plain <code>http</code></li>
+          <li>The agent trying to change Package Catcher itself</li>
+        </ul>
+      </div>
+      <div class="list">
+        <h3><span class="dot" style="background:var(--yellow)"></span>Warned (allowed, but flagged)</h3>
+        <ul>
+          <li>Global or admin / <code>sudo</code> installs</li>
+          <li>Packages less than 30 days old</li>
+          <li>Install scripts (<code>postinstall</code> and friends)</li>
+          <li><code>--extra-index-url</code> and custom registries</li>
+          <li>Installs from git URLs, direct installer downloads</li>
+          <li>Deprecated or yanked packages</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:36px 0 14px;font-size:18px">Understands</h3>
+    <div class="chips">
+      <span class="chip">npm</span><span class="chip">pnpm</span><span class="chip">yarn</span><span class="chip">bun</span>
+      <span class="chip">npx</span><span class="chip">pip</span><span class="chip">uv</span><span class="chip">pipx</span>
+      <span class="chip">poetry</span><span class="chip">pdm</span><span class="chip">conda</span><span class="chip">cargo</span>
+      <span class="chip">go</span><span class="chip">gem</span><span class="chip">composer</span><span class="chip">NuGet</span>
+      <span class="chip">Install-Module</span><span class="chip">winget</span><span class="chip">choco</span><span class="chip">scoop</span>
+      <span class="chip">brew</span><span class="chip">apt</span><span class="chip">curl / wget / iwr</span>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Quick start</h2>
+    <p class="sub">Needs Python 3.9 or newer. Nothing else to install. On macOS / Linux use <code>python3</code>.</p>
+    <div class="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <span>terminal</span><button data-copy="git clone https://github.com/wardust007/package-catcher.git
+cd package-catcher
+python pkgcatch.py install-hook">Copy</button></div>
+<pre><span class="c"># 1. get it</span>
+<span class="p">$ </span>git clone https://github.com/wardust007/package-catcher.git
+<span class="p">$ </span>cd package-catcher
+<span class="c"># 2. switch it on for Claude Code</span>
+<span class="p">$ </span>python pkgcatch.py install-hook</pre>
+    </div>
+    <p class="note">Done. New Claude Code sessions are protected, and the dashboard opens by itself the first time an agent installs something.
+      Want to see it first? Run <code>python pkgcatch.py demo --open</code>.</p>
+
+    <h3 style="margin:44px 0 18px;font-size:20px">How it works</h3>
+    <div class="steps">
+      <div class="step"><div><h3>The agent runs a command</h3><p>Claude Code hands it to Package Catcher first (a PreToolUse hook).</p></div></div>
+      <div class="step"><div><h3>Not an install? It runs right away</h3><p>About 0.15 seconds of overhead.</p></div></div>
+      <div class="step"><div><h3>An install gets checked</h3><p>Malware list, typosquats, risky flags, then the registry: does it exist, how old is it, does it run install scripts?</p></div></div>
+      <div class="step"><div><h3>You stay in control</h3><p>Safe installs run, risky ones are flagged, dangerous ones wait for your O / A / C / B.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <p class="sub"></p>
+    <details><summary>Does it work with agents other than Claude Code?</summary>
+      <p>Yes. Any tool that can run a command before a shell command can call
+        <code>python ~/.package-catcher/app/pkgcatch.py check "&lt;command&gt;" --agent cursor</code> and treat exit code 2 as blocked.
+        Everything still shows up in the same dashboard.</p></details>
+    <details><summary>What gets sent over the network?</summary>
+      <p>Only the package name, to the public registry it comes from (npm, PyPI or crates.io). Results are cached for 6 hours,
+        and well-known packages skip the network completely. Turn it off with <code>config online_checks false</code>.</p></details>
+    <details><summary>Can the agent just turn it off?</summary>
+      <p>No. Commands that change the allowlist, the mode, or Package Catcher's files are blocked as tampering. Only you can make those changes.</p></details>
+    <details><summary>What if Package Catcher itself breaks?</summary>
+      <p>It fails open: the agent's command runs and the error is written to <code>~/.package-catcher/errors.log</code>, so it never stops your work by accident.</p></details>
+    <details><summary>I just want logs, no blocking.</summary>
+      <p>Run <code>python pkgcatch.py mode monitor</code>. Everything is still caught and shown; nothing is blocked. <code>mode enforce</code> switches back.</p></details>
+    <details><summary>How do I uninstall it?</summary>
+      <p><code>python pkgcatch.py uninstall-hook</code>. Your log and settings stay in <code>~/.package-catcher</code> until you delete that folder.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>🛡️ Package Catcher · MIT license</span>
+    <span><a href="https://github.com/wardust007/package-catcher">github.com/wardust007/package-catcher</a></span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("button[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = "Copied ✓";
+        setTimeout(function () { b.textContent = "Copy"; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
