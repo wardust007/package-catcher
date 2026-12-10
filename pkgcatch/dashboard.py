@@ -347,16 +347,21 @@ def frame(events: list, width: int, height: int | None, tab: int, cfg: dict, liv
         if toast:
             add(("  " + toast, CYN + BOLD))
         elif waiting:
-            add(("  press a key shown above", YEL + BOLD))
+            add(("  press a key shown above", YEL + BOLD), ("     ", ""), ("E", BOLD), (" export   ", GRY),
+                ("Q", BOLD), (" quit", GRY))
         elif searching:
             add(("  search: ", YEL + BOLD), (query + "▏", BOLD), ("    Enter keep   Esc clear", GRY))
         elif full:
             add(("  Enter", BOLD), (" / ", GRY), ("Esc", BOLD), (" back   ", GRY), ("↑↓", BOLD), (" next package   ", GRY),
                 ("A", BOLD), (" allow this package", GRY))
         else:
-            parts = [("  ↑↓", BOLD), (" select   ", GRY), ("Enter", BOLD), (" details   ", GRY), ("/", BOLD),
-                     (" search   ", GRY), ("1-4", BOLD), (" filter   ", GRY), ("A", BOLD), (" allow selected   ", GRY),
-                     ("Q", BOLD), (" quit", GRY)]
+            keys = [("↑↓", "select", "select"), ("Enter", "details", "info"), ("/", "search", "find"),
+                    ("1-4", "filter", "filter"), ("A", "allow selected", "allow"), ("E", "export", "export"),
+                    ("Q", "quit", "quit")]
+            long_ = sum(len(k) + len(lab) + 4 for k, lab, _ in keys) + 2 <= W
+            parts = [("  ", "")]
+            for k, lab, short in keys:  # short labels when the window is narrow, so E and Q always show
+                parts += [(k, BOLD), (f" {lab if long_ else short}" + ("   " if long_ else "  "), GRY)]
             if query:
                 parts += [("    filter: ", GRY), (query, YEL + BOLD), (" (Esc clears)", GRY)]
             add(*parts)
@@ -477,6 +482,14 @@ def watch() -> None:
                 elif key in HOTKEYS:
                     sel = feed[cur]["e"] if feed else None
                     toast, toast_until = _answer(key, events, decided, sel), time.time() + 6
+                elif key == "e":
+                    try:
+                        from .export import default_path, export_csv
+                        path = default_path()
+                        toast = f"Exported {export_csv(path)} records to {path}"
+                    except Exception as ex:
+                        toast = f"Export failed: {ex}"
+                    toast_until = time.time() + 8
                 elif key == "l" and os.name == "nt":
                     os.startfile(str(store.EVENTS))  # noqa
                 dirty = True

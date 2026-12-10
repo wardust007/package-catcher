@@ -143,24 +143,11 @@ def cmd_config(a):
 
 def cmd_export(a):
     """Save every record to a CSV file (opens in Excel / Google Sheets)."""
-    import csv
     from datetime import datetime
-    from .rules import LABELS
-    events, decided = dashboard.split(store.read_events(0)[0])
+    from .export import export_csv
     out = Path(a.output) if a.output else Path.cwd() / f"package-catcher-{datetime.now():%Y-%m-%d}.csv"
-    names = {"override": "override once", "always": "always allow", "change": "change", "block": "keep blocked"}
-    with open(out, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(["time", "verdict", "your decision", "package", "version", "ecosystem", "agent", "reason",
-                    "details", "command", "folder"])
-        for e in events:
-            found = [x for x in e.get("findings", []) if x["severity"] != "info"] or e.get("findings", [])
-            w.writerow([datetime.fromtimestamp(e["ts"]).strftime("%Y-%m-%d %H:%M:%S"), e["verdict"],
-                        names.get(decided.get(e.get("command_id")), ""), e["package"], e.get("version") or "",
-                        e["ecosystem"], e.get("agent", ""), "; ".join(LABELS.get(x["code"], x["code"]) for x in found),
-                        "; ".join(x["reason"] for x in found), " ; ".join(e.get("command", "").splitlines()),
-                        e.get("cwd", "")])
-    print(f"Saved {len(events)} records to {out}")
+    n = export_csv(out)
+    print(f"Saved {n} records to {out}")
     return 0
 
 
@@ -274,6 +261,10 @@ def main(argv=None) -> int:
     s.add_argument("value", nargs="?")
     sub.add_parser("reset", help="start counters from zero (old log is kept)")
     sub.add_parser("open", help="open the dashboard in a new terminal window")
+    s = sub.add_parser("simulate", help="watch a simulated agent try 40 installs (dashboard left, agent right)")
+    s.add_argument("--speed", type=float, default=1.0, help="2 = twice as fast")
+    s.add_argument("--repeat", action="store_true", help="10 packages tried 4 times each")
+    s.add_argument("--run", action="store_true", help=argparse.SUPPRESS)
     s = sub.add_parser("export", help="save all records to a CSV file")
     s.add_argument("output", nargs="?", help="file to write (default package-catcher-DATE.csv here)")
     for name in ("install-hook", "uninstall-hook"):
@@ -292,6 +283,19 @@ def main(argv=None) -> int:
         return 0
     if a.cmd in ("allow", "unallow", "block", "unblock"):
         return _edit_list(a.key, a.names, a.add)
+    if a.cmd == "simulate":
+        from . import simulate
+        if a.run:
+            simulate.prepare_home()
+            return simulate.run(a.speed, repeat=a.repeat)
+        home = a.home or str(simulate.DEMO_HOME)
+        if not simulate.open_windows(APP_SRC / "pkgcatch.py", a.speed, home, a.repeat):
+            print("Couldn't open a terminal window. Run these in two terminals:")
+            print(f"  python pkgcatch.py --home {home} watch")
+            print(f"  python pkgcatch.py --home {home} simulate --run")
+            return 1
+        print(f"Opened: dashboard (left) + simulated agent (right). Demo records: {home}")
+        return 0
     if a.cmd == "open":
         launcher.launch_dashboard(force=True)
         return 0

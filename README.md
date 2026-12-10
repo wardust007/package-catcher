@@ -68,6 +68,7 @@ Not at the dashboard? Run `override`, `always`, `change` or `keep` from any term
 | **Enter** | Full details: every reason, your decision, the whole command, the folder, and each time it was seen |
 | **/** | Search by package name (Enter keeps the filter, Esc clears it) |
 | **A** | Add the selected blocked package to your allowlist, so the agent can retry it |
+| **E** | Export all records to a CSV in your Downloads folder |
 | **L** / **Q** | Open the log / quit |
 
 A package caught more than once shows as one row with a count (**×3**).
@@ -123,7 +124,22 @@ python pkgcatch.py export                  # package-catcher-<date>.csv in the c
 python pkgcatch.py export D:\audit.csv     # or any file you choose
 ```
 
+Or press **E** in the dashboard: it saves the CSV to your Downloads folder.
+
 The CSV has the time, verdict, your decision, package, ecosystem, agent, reason, full command and folder, and opens in Excel or Google Sheets.
+
+---
+
+## 🎬 Try it: 40-package simulation
+
+```powershell
+python pkgcatch.py simulate
+```
+
+Opens one window: the dashboard on the left, a simulated AI agent on the right that tries 40 installs
+(normal ones, typos, made-up names, known malware, `curl | bash`). On each block, press **O / A / C / B**
+in either pane. Press **C** and the agent looks for a safer, more trusted package and tries that instead.
+Nothing is really installed, and the records go to a separate demo folder. Add `--speed 2` to go faster.
 
 ---
 
