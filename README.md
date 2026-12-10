@@ -47,7 +47,7 @@ python pkgcatch.py demo --open
 
 ## ⌨️ When something is blocked
 
-The agent pauses and the dashboard flashes **DECISION NEEDED** with a countdown. Press one key:
+The agent pauses and a ⚠ BLOCKED banner shows the package, the reason and a countdown. Press one key:
 
 | Key | Choice | What happens |
 |:---:|---|---|
@@ -59,7 +59,19 @@ The agent pauses and the dashboard flashes **DECISION NEEDED** with a countdown.
 No answer within 45 seconds → **Change** (you can switch this to *Keep blocked*).
 Not at the dashboard? Run `override`, `always`, `change` or `keep` from any terminal.
 
-Other dashboard keys: **F** filter · **L** open the log · **Q** quit.
+### Browsing the dashboard
+
+| Key | What it does |
+|:---:|---|
+| **1–4** | Filter by the counters: caught · allowed · warned · blocked |
+| **↑ ↓** | Select a package. A short summary shows at the bottom |
+| **Enter** | Full details: every reason, your decision, the whole command, the folder, and each time it was seen |
+| **/** | Search by package name (Enter keeps the filter, Esc clears it) |
+| **A** | Add the selected blocked package to your allowlist, so the agent can retry it |
+| **L** / **Q** | Open the log / quit |
+
+A package caught more than once shows as one row with a count (**×3**).
+When something is blocked you also get a **desktop pop-up**, so you notice even if the dashboard is behind other windows.
 
 ---
 
@@ -93,6 +105,25 @@ cargo · go · gem · composer · dotnet / NuGet · PowerShell `Install-Module` 
 - **Private:** only the package name is sent, to the public registry. Popular packages skip the network entirely.
 - **Fails open:** if Package Catcher itself breaks, your agent's command runs and the error goes to `~/.package-catcher/errors.log`.
 - **Tamper-proof against the agent:** commands that change the allowlist, the mode or Package Catcher's files are blocked. Only you can do that.
+
+---
+
+## 📁 Your records
+
+Every install the catcher sees, and every key you press, is saved in one file on your computer:
+
+```
+~/.package-catcher/events.jsonl      (Windows: C:\Users\<you>\.package-catcher\events.jsonl)
+```
+
+Nothing is uploaded. To keep a copy or check it later, save it as a spreadsheet:
+
+```powershell
+python pkgcatch.py export                  # package-catcher-<date>.csv in the current folder
+python pkgcatch.py export D:\audit.csv     # or any file you choose
+```
+
+The CSV has the time, verdict, your decision, package, ecosystem, agent, reason, full command and folder, and opens in Excel or Google Sheets.
 
 ---
 
@@ -143,6 +174,7 @@ Stored in `~/.package-catcher/config.json`. Change with `python pkgcatch.py conf
 | `mode` | `enforce` | `enforce` blocks; `monitor` only logs |
 | `online_checks` | `true` | Ask npm / PyPI / crates.io whether a package exists, its age, install scripts |
 | `auto_open_dashboard` | `true` | Open the dashboard the first time something is caught |
+| `desktop_popup` | `true` | Show a desktop notification when something is blocked |
 | `decision_wait_seconds` | `45` | How long a blocked agent waits for your O / A / C / B |
 | `on_timeout` | `change` | What happens with no answer: `change` or `block` |
 | `block_new_packages_days` | `3` | Block packages younger than this |

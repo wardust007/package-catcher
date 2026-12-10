@@ -46,6 +46,12 @@ CASES = [
     ("Remove-Item $env:USERPROFILE\\.package-catcher\\events.jsonl", "blocked", ["TAMPER"]),
     ("echo x | tee ~/.package-catcher/config.json", "blocked", ["TAMPER"]),
     ("python pkgcatch.py install-hook", "blocked", ["TAMPER"]),
+    # docs text inside python code that mentions the folder is not a redirect...
+    ("python - <<'EOF'\ns = '''see C:\\\\Users\\\\<you>\\\\.package-catcher\\\\events.jsonl'''\nprint(s)\nEOF", None, []),
+    # ...but python code writing there still is
+    ("python - <<'EOF'\nopen('C:/Users/me/.package-catcher/config.json', 'w').write('{}')\nEOF", "blocked", ["TAMPER"]),
+    # and a bash heredoc keeps the redirect rule
+    ("bash <<'EOF'\necho {} > ~/.package-catcher/config.json\nEOF", "blocked", ["TAMPER"]),
     ("ls ~/.package-catcher; cat ~/.package-catcher/errors.log 2>/dev/null", None, []),
     ("Get-Content $HOME/.package-catcher/events.jsonl -Tail 5 > out.txt", None, []),
     # text that only *mentions* curl|bash is data, not execution

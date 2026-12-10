@@ -57,12 +57,20 @@ def get(command_id: str) -> dict | None:
         return None
 
 
-def wait(command_id: str, seconds: float) -> dict | None:
+def wait(command_id: str, seconds: float, on_tick=None) -> dict | None:
+    """Wait for the user's answer. on_tick() runs about once a second (used to reopen a closed dashboard)."""
     end = time.time() + seconds
+    next_tick = time.time() + 1
     while time.time() < end:
         d = get(command_id)
         if d:
             return d
+        if on_tick and time.time() >= next_tick:
+            next_tick = time.time() + 1
+            try:
+                on_tick()
+            except Exception as e:
+                store.log_error(f"wait: {e}")
         time.sleep(0.2)
     return get(command_id)
 

@@ -10,6 +10,7 @@ import time
 
 HOME = tempfile.mkdtemp(prefix="pkgcatch-dec-")
 os.environ["PKGCATCH_HOME"] = HOME
+os.environ["PKGCATCH_NO_POPUP"] = "1"  # no desktop pop-ups during tests
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 
@@ -45,7 +46,7 @@ def answer_when_waiting(answer, via):
             if via == "cli":
                 cli.main([{"block": "keep"}.get(answer, answer)])
             else:
-                dashboard._answer({"override": "o", "always": "a", "change": "c", "block": "b"}[answer], events, decided)
+                dashboard._answer({"override": "o", "always": "a", "change": "c", "block": "b"}[answer], events, decided, None)
             return True
         time.sleep(0.1)
     return False

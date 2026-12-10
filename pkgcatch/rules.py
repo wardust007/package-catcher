@@ -162,11 +162,25 @@ _WRITE_CMDS = re.compile(
     r"\bsed\s+-i|\btee\b|\btruncate\b|\brename\b|\bren\b|write_text|\bopen\()", re.I)
 
 
+_SHELL_RUNNERS = re.compile(r"\b(?:sh|bash|zsh|dash|ksh|fish|iex|invoke-expression|powershell|pwsh|cmd)\b", re.I)
+
+
+def _shell_only(command: str) -> str:
+    """Drop heredoc bodies fed to python / node / perl / ruby: `>` in their code or text is not a shell redirect."""
+    def heredoc(m):
+        return m.group(0) if _SHELL_RUNNERS.search(m.group(1)) else m.group(1) + "<<CODE"
+    return _HEREDOC.sub(heredoc, command)
+
+
 def _tampers(command: str) -> bool:
     if _TAMPER_CLI.search(command):
         return True
+    for seg in re.split(r"&&|\|\||;|\n|\|", _shell_only(command)):
+        if _REDIRECT_TO.search(seg):
+            return True
+    # writing commands (also inside python / node code) aimed at Package Catcher's folder
     for seg in re.split(r"&&|\|\||;|\n|\|", command):
-        if _REDIRECT_TO.search(seg) or (_TAMPER_FILE.search(seg) and _WRITE_CMDS.search(seg)):
+        if _TAMPER_FILE.search(seg) and _WRITE_CMDS.search(seg):
             return True
     return False
 

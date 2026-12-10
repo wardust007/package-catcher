@@ -22,6 +22,7 @@ DEFAULT_CONFIG = {
     "network_timeout": 4.0,
     # Open the live dashboard automatically the first time an install is caught.
     "auto_open_dashboard": True,
+    "desktop_popup": True,
     # Packages younger than this are blocked / warned about.
     "block_new_packages_days": 3,
     "warn_new_packages_days": 30,

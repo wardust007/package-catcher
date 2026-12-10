@@ -7,16 +7,14 @@
 <rect x="18.0" y="37" width="142.8" height="18" fill="#22d3ee"/>
 <text x="18.0" y="51" fill="#0d1117" font-weight="bold" textLength="142.8" lengthAdjust="spacingAndGlyphs">&#160;PACKAGE&#160;CATCHER&#160;</text>
 <text x="177.6" y="51" fill="#4ade80" font-weight="bold" textLength="50.4" lengthAdjust="spacingAndGlyphs">●&#160;LIVE</text>
-<text x="555.6" y="51" fill="#6b7280" textLength="394.8" lengthAdjust="spacingAndGlyphs">mode:&#160;enforce&#160;&#160;&#160;registry&#160;checks:&#160;on&#160;&#160;&#160;00:10:43&#160;</text>
+<text x="799.2" y="51" fill="#6b7280" textLength="159.6" lengthAdjust="spacingAndGlyphs">enforce&#160;·&#160;01:14:36&#160;</text>
 <text x="18.0" y="69" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<rect x="18.0" y="73" width="159.6" height="18" fill="#f87171"/>
-<text x="18.0" y="87" fill="#0d1117" font-weight="bold" textLength="159.6" lengthAdjust="spacingAndGlyphs">&#160;⚠&#160;DECISION&#160;NEEDED&#160;</text>
-<text x="177.6" y="87" fill="#e5e7eb" textLength="168.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;claude-code&#160;wants&#160;</text>
-<text x="345.6" y="87" fill="#e5e7eb" font-weight="bold" textLength="67.2" lengthAdjust="spacingAndGlyphs">reqeusts</text>
-<text x="412.8" y="87" fill="#6b7280" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;(pypi)</text>
-<text x="480.0" y="87" fill="#facc15" textLength="168.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;38s&#160;left&#160;→&#160;change</text>
-<text x="18.0" y="105" fill="#f87171" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;why:&#160;</text>
-<text x="85.2" y="105" fill="#e5e7eb" textLength="873.6" lengthAdjust="spacingAndGlyphs">&#x27;reqeusts&#x27;&#160;does&#160;not&#160;exist&#160;on&#160;PyPI:&#160;likely&#160;a&#160;hallucinated&#160;name&#160;that&#160;an&#160;attacker&#160;could&#160;register&#160;(slopsquat</text>
+<rect x="18.0" y="73" width="92.4" height="18" fill="#f87171"/>
+<text x="18.0" y="87" fill="#0d1117" font-weight="bold" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;⚠&#160;BLOCKED&#160;</text>
+<text x="127.2" y="87" fill="#e5e7eb" font-weight="bold" textLength="67.2" lengthAdjust="spacingAndGlyphs">reqeusts</text>
+<text x="194.4" y="87" fill="#6b7280" textLength="176.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;pypi&#160;·&#160;claude-code</text>
+<text x="370.8" y="87" fill="#facc15" textLength="50.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;38s</text>
+<text x="43.2" y="105" fill="#f87171" textLength="285.6" lengthAdjust="spacingAndGlyphs">Doesn&#x27;t&#160;exist&#160;(hallucinated&#160;name?)</text>
 <rect x="43.2" y="109" width="25.2" height="18" fill="#e879f9"/>
 <text x="43.2" y="123" fill="#0d1117" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">&#160;O&#160;</text>
 <text x="68.4" y="123" fill="#e5e7eb" textLength="142.8" lengthAdjust="spacingAndGlyphs">&#160;override&#160;once&#160;&#160;&#160;</text>
@@ -25,15 +23,17 @@
 <text x="236.4" y="123" fill="#e5e7eb" textLength="134.4" lengthAdjust="spacingAndGlyphs">&#160;always&#160;allow&#160;&#160;&#160;</text>
 <rect x="370.8" y="109" width="25.2" height="18" fill="#60a5fa"/>
 <text x="370.8" y="123" fill="#0d1117" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">&#160;C&#160;</text>
-<text x="396.0" y="123" fill="#e5e7eb" textLength="310.8" lengthAdjust="spacingAndGlyphs">&#160;change&#160;→&#160;find&#160;a&#160;safer&#160;alternative&#160;&#160;&#160;</text>
-<rect x="706.8" y="109" width="25.2" height="18" fill="#f87171"/>
-<text x="706.8" y="123" fill="#0d1117" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">&#160;B&#160;</text>
-<text x="732.0" y="123" fill="#e5e7eb" textLength="226.8" lengthAdjust="spacingAndGlyphs">&#160;keep&#160;blocked&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="396.0" y="123" fill="#e5e7eb" textLength="243.6" lengthAdjust="spacingAndGlyphs">&#160;change&#160;to&#160;a&#160;safer&#160;package&#160;&#160;&#160;</text>
+<rect x="639.6" y="109" width="25.2" height="18" fill="#f87171"/>
+<text x="639.6" y="123" fill="#0d1117" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">&#160;B&#160;</text>
+<text x="664.8" y="123" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;block&#160;it&#160;&#160;&#160;</text>
+<text x="765.6" y="123" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">no&#160;answer&#160;→&#160;change</text>
 <text x="18.0" y="141" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<text x="18.0" y="159" fill="#22d3ee" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;CAUGHT&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="253.2" y="159" fill="#4ade80" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;ALLOWED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="159" fill="#facc15" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;WARNED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="723.6" y="159" fill="#f87171" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;BLOCKED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<rect x="18.0" y="145" width="235.2" height="18" fill="#22d3ee"/>
+<text x="18.0" y="159" fill="#0d1117" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;1&#160;CAUGHT&#160;&#160;◂&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="253.2" y="159" fill="#4ade80" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;2&#160;ALLOWED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="488.4" y="159" fill="#facc15" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;3&#160;WARNED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="723.6" y="159" fill="#f87171" font-weight="bold" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;4&#160;BLOCKED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="18.0" y="177" fill="#22d3ee" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀▀█&#160;▀█&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="253.2" y="177" fill="#4ade80" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀█&#160;&#160;█▀█&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="488.4" y="177" fill="#facc15" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀▀█&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
@@ -46,180 +46,162 @@
 <text x="253.2" y="213" fill="#4ade80" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀▀▀&#160;▀▀▀&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="488.4" y="213" fill="#facc15" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀▀▀&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="723.6" y="213" fill="#f87171" textLength="235.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;▀▀▀&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="34.8" y="231" fill="#4ade80" textLength="436.8" lengthAdjust="spacingAndGlyphs">████████████████████████████████████████████████████</text>
-<text x="471.6" y="231" fill="#facc15" textLength="126.0" lengthAdjust="spacingAndGlyphs">███████████████</text>
-<text x="597.6" y="231" fill="#f87171" textLength="344.4" lengthAdjust="spacingAndGlyphs">█████████████████████████████████████████</text>
-<text x="18.0" y="249" fill="#6b7280" textLength="789.6" lengthAdjust="spacingAndGlyphs">&#160;&#160;16&#160;install&#160;commands&#160;since&#160;2026-12-10&#160;00:00&#160;&#160;&#160;agents:&#160;claude-code&#160;(13),&#160;cursor&#160;(5),&#160;codex&#160;(3)</text>
-<text x="18.0" y="267" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;your&#160;decisions:&#160;</text>
-<text x="169.2" y="267" fill="#e879f9" textLength="100.8" lengthAdjust="spacingAndGlyphs">1&#160;overridden</text>
-<text x="270.0" y="267" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;·&#160;&#160;</text>
-<text x="312.0" y="267" fill="#60a5fa" textLength="75.6" lengthAdjust="spacingAndGlyphs">6&#160;changed</text>
-<text x="387.6" y="267" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;·&#160;&#160;</text>
-<text x="429.6" y="267" fill="#f87171" textLength="117.6" lengthAdjust="spacingAndGlyphs">0&#160;kept&#160;blocked</text>
-<text x="18.0" y="285" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<text x="18.0" y="303" fill="#e5e7eb" font-weight="bold" textLength="537.6" lengthAdjust="spacingAndGlyphs">&#160;WHY&#160;BLOCKED&#160;/&#160;WARNED&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="555.6" y="303" fill="#e5e7eb" font-weight="bold" textLength="403.2" lengthAdjust="spacingAndGlyphs">&#160;BY&#160;ECOSYSTEM&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="321" fill="#f87171" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;■&#160;&#160;</text>
-<text x="60.0" y="321" fill="#e5e7eb" textLength="436.8" lengthAdjust="spacingAndGlyphs">Doesn&#x27;t&#160;exist&#160;(hallucinated&#160;name?)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="496.8" y="321" fill="#f87171" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;3&#160;&#160;</text>
-<text x="555.6" y="321" fill="#22d3ee" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;pypi&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="648.0" y="321" fill="#e5e7eb" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;10&#160;</text>
-<text x="690.0" y="321" fill="#60a5fa" textLength="268.8" lengthAdjust="spacingAndGlyphs">▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="339" fill="#f87171" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;■&#160;&#160;</text>
-<text x="60.0" y="339" fill="#e5e7eb" textLength="436.8" lengthAdjust="spacingAndGlyphs">Known&#160;malicious&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="496.8" y="339" fill="#f87171" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;3&#160;&#160;</text>
-<text x="555.6" y="339" fill="#22d3ee" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;npm&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="648.0" y="339" fill="#e5e7eb" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;6&#160;</text>
-<text x="690.0" y="339" fill="#60a5fa" textLength="268.8" lengthAdjust="spacingAndGlyphs">▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="357" fill="#f87171" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;■&#160;&#160;</text>
-<text x="60.0" y="357" fill="#e5e7eb" textLength="436.8" lengthAdjust="spacingAndGlyphs">Remote&#160;script&#160;piped&#160;into&#160;a&#160;shell&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="496.8" y="357" fill="#f87171" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;2&#160;&#160;</text>
-<text x="555.6" y="357" fill="#22d3ee" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;script&#160;&#160;&#160;&#160;</text>
-<text x="648.0" y="357" fill="#e5e7eb" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;2&#160;</text>
-<text x="690.0" y="357" fill="#60a5fa" textLength="268.8" lengthAdjust="spacingAndGlyphs">▇▇▇▇▇&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="375" fill="#facc15" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;▲&#160;&#160;</text>
-<text x="60.0" y="375" fill="#e5e7eb" textLength="436.8" lengthAdjust="spacingAndGlyphs">Global&#160;/&#160;system-wide&#160;install&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="496.8" y="375" fill="#facc15" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;2&#160;&#160;</text>
-<text x="555.6" y="375" fill="#22d3ee" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;cargo&#160;&#160;&#160;&#160;&#160;</text>
-<text x="648.0" y="375" fill="#e5e7eb" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;2&#160;</text>
-<text x="690.0" y="375" fill="#60a5fa" textLength="268.8" lengthAdjust="spacingAndGlyphs">▇▇▇▇▇&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="393" fill="#facc15" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;▲&#160;&#160;</text>
-<text x="60.0" y="393" fill="#e5e7eb" textLength="436.8" lengthAdjust="spacingAndGlyphs">Extra&#160;index&#160;(dependency&#160;confusion)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="496.8" y="393" fill="#facc15" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;1&#160;&#160;</text>
-<text x="555.6" y="393" fill="#22d3ee" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;winget&#160;&#160;&#160;&#160;</text>
-<text x="648.0" y="393" fill="#e5e7eb" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;1&#160;</text>
-<text x="690.0" y="393" fill="#60a5fa" textLength="268.8" lengthAdjust="spacingAndGlyphs">▇▇&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="411" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<rect x="18.0" y="415" width="100.8" height="18" fill="#f87171"/>
-<text x="18.0" y="429" fill="#0d1117" font-weight="bold" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;LAST&#160;BLOCK&#160;</text>
-<text x="118.8" y="429" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:10:40&#160;&#160;pypi&#160;&#160;</text>
-<text x="270.0" y="429" fill="#e5e7eb" font-weight="bold" textLength="67.2" lengthAdjust="spacingAndGlyphs">reqeusts</text>
-<text x="337.2" y="429" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;via&#160;claude-code</text>
-<text x="18.0" y="447" fill="#f87171" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;why:&#160;</text>
-<text x="85.2" y="447" fill="#e5e7eb" textLength="873.6" lengthAdjust="spacingAndGlyphs">&#x27;reqeusts&#x27;&#160;does&#160;not&#160;exist&#160;on&#160;PyPI:&#160;likely&#160;a&#160;hallucinated&#160;name&#160;that&#160;an&#160;attacker&#160;could&#160;register&#160;(slopsquat</text>
-<text x="18.0" y="465" fill="#6b7280" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;cmd:&#160;</text>
-<text x="85.2" y="465" fill="#6b7280" textLength="168.0" lengthAdjust="spacingAndGlyphs">pip&#160;install&#160;reqeusts</text>
-<text x="18.0" y="483" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<text x="18.0" y="501" fill="#e5e7eb" font-weight="bold" textLength="84.0" lengthAdjust="spacingAndGlyphs">&#160;RECENT&#160;&#160;&#160;</text>
-<text x="102.0" y="501" fill="#6b7280" textLength="168.0" lengthAdjust="spacingAndGlyphs">filter:&#160;all&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="519" fill="#6b7280" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;TIME&#160;&#160;&#160;&#160;&#160;</text>
-<text x="110.4" y="519" fill="#6b7280" textLength="84.0" lengthAdjust="spacingAndGlyphs">VERDICT&#160;&#160;&#160;</text>
-<text x="194.4" y="519" fill="#6b7280" textLength="75.6" lengthAdjust="spacingAndGlyphs">ECO&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="519" fill="#6b7280" textLength="218.4" lengthAdjust="spacingAndGlyphs">PACKAGE&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="519" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">AGENT&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="519" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">REASON&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="537" fill="#e5e7eb" font-weight="bold" textLength="92.4" lengthAdjust="spacingAndGlyphs">▶&#160;00:10:40&#160;</text>
-<rect x="110.4" y="523" width="75.6" height="18" fill="#facc15"/>
-<text x="110.4" y="537" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WAITING&#160;</text>
-<text x="194.4" y="537" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="537" fill="#e5e7eb" font-weight="bold" textLength="218.4" lengthAdjust="spacingAndGlyphs">reqeusts&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="537" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="537" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">&#x27;reqeusts&#x27;&#160;does&#160;not&#160;exist&#160;on&#160;PyPI:&#160;likely&#160;…</text>
-<text x="18.0" y="555" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:09:21&#160;</text>
-<rect x="110.4" y="541" width="75.6" height="18" fill="#facc15"/>
-<text x="110.4" y="555" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
-<text x="194.4" y="555" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">winget&#160;&#160;&#160;</text>
-<text x="270.0" y="555" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">Git.Git&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="555" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="555" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">Installs&#160;system-wide&#160;instead&#160;of&#160;into&#160;the&#160;p…</text>
-<text x="18.0" y="573" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:08:44&#160;</text>
-<text x="110.4" y="573" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="573" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="573" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">rich&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="573" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="573" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">rich&#160;is&#160;a&#160;well-known&#160;pypi&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="591" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:08:44&#160;</text>
-<text x="110.4" y="591" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="591" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="591" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">httpx&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="591" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="591" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">httpx&#160;is&#160;a&#160;well-known&#160;pypi&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="609" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:08:07&#160;</text>
-<rect x="110.4" y="595" width="75.6" height="18" fill="#60a5fa"/>
-<text x="110.4" y="609" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
-<text x="194.4" y="609" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="609" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">event-stream@3.3.6&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="609" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="609" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">event-stream@3.3.6&#160;is&#160;a&#160;known&#160;malicious&#160;re…</text>
-<text x="18.0" y="627" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:07:30&#160;</text>
-<rect x="110.4" y="613" width="75.6" height="18" fill="#60a5fa"/>
-<text x="110.4" y="627" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
-<text x="194.4" y="627" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="627" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">python3-dateutil&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="627" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="627" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">python3-dateutil&#160;is&#160;a&#160;known&#160;malicious&#160;pack…</text>
-<text x="18.0" y="645" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:06:53&#160;</text>
-<rect x="110.4" y="631" width="75.6" height="18" fill="#60a5fa"/>
-<text x="110.4" y="645" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
-<text x="194.4" y="645" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">script&#160;&#160;&#160;</text>
-<text x="270.0" y="645" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">https://example.com/setup…</text>
-<text x="488.4" y="645" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="645" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">Downloads&#160;a&#160;script&#160;from&#160;example.com&#160;and&#160;ru…</text>
-<text x="18.0" y="663" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:06:16&#160;</text>
-<text x="110.4" y="663" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="663" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">cargo&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="663" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">tokio&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="663" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="663" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">tokio&#160;is&#160;a&#160;well-known&#160;cargo&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="681" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:06:16&#160;</text>
-<text x="110.4" y="681" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="681" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">cargo&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="681" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">serde&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="681" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="681" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">serde&#160;is&#160;a&#160;well-known&#160;cargo&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="699" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:05:39&#160;</text>
-<rect x="110.4" y="685" width="75.6" height="18" fill="#60a5fa"/>
-<text x="110.4" y="699" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
-<text x="194.4" y="699" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="699" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">flask-sqlalchemy-fastcach…</text>
-<text x="488.4" y="699" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="699" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">&#x27;flask-sqlalchemy-fastcache-helpers-x9&#x27;&#160;do…</text>
-<text x="18.0" y="717" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:05:02&#160;</text>
-<rect x="110.4" y="703" width="75.6" height="18" fill="#facc15"/>
-<text x="110.4" y="717" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
-<text x="194.4" y="717" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="717" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">typescript&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="717" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="717" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">Installs&#160;system-wide&#160;instead&#160;of&#160;into&#160;the&#160;p…</text>
-<text x="18.0" y="735" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:04:25&#160;</text>
-<rect x="110.4" y="721" width="75.6" height="18" fill="#facc15"/>
-<text x="110.4" y="735" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
-<text x="194.4" y="735" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="735" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">internal-utils&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="735" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="735" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">--extra-index-url&#160;pypi.internal.corp:&#160;pip&#160;…</text>
-<text x="18.0" y="753" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:03:48&#160;</text>
-<text x="110.4" y="753" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="753" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="753" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">create-vite@latest&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="753" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="753" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">On&#160;npm&#160;since&#160;2020-07-08,&#160;105&#160;versions&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="18.0" y="771" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:03:11&#160;</text>
-<rect x="110.4" y="757" width="75.6" height="18" fill="#60a5fa"/>
-<text x="110.4" y="771" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
-<text x="194.4" y="771" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">script&#160;&#160;&#160;</text>
-<text x="270.0" y="771" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">https://get.example.dev/i…</text>
-<text x="488.4" y="771" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
-<text x="597.6" y="771" fill="#e5e7eb" textLength="361.2" lengthAdjust="spacingAndGlyphs">Downloads&#160;a&#160;script&#160;from&#160;get.example.dev&#160;an…</text>
-<text x="18.0" y="789" fill="#e5e7eb" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;&#160;00:02:34&#160;</text>
-<text x="110.4" y="789" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
-<text x="194.4" y="789" fill="#22d3ee" textLength="75.6" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;&#160;</text>
-<text x="270.0" y="789" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">matplotlib&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="488.4" y="789" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
-<text x="597.6" y="789" fill="#6b7280" textLength="361.2" lengthAdjust="spacingAndGlyphs">matplotlib&#160;is&#160;a&#160;well-known&#160;pypi&#160;package&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="231" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;your&#160;decisions:&#160;</text>
+<text x="169.2" y="231" fill="#e879f9" textLength="100.8" lengthAdjust="spacingAndGlyphs">1&#160;overridden</text>
+<text x="270.0" y="231" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;·&#160;&#160;</text>
+<text x="312.0" y="231" fill="#60a5fa" textLength="75.6" lengthAdjust="spacingAndGlyphs">6&#160;changed</text>
+<text x="387.6" y="231" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;·&#160;&#160;</text>
+<text x="429.6" y="231" fill="#f87171" textLength="117.6" lengthAdjust="spacingAndGlyphs">0&#160;kept&#160;blocked</text>
+<text x="18.0" y="249" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="18.0" y="267" fill="#6b7280" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;TIME&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="118.8" y="267" fill="#6b7280" textLength="84.0" lengthAdjust="spacingAndGlyphs">RESULT&#160;&#160;&#160;&#160;</text>
+<text x="202.8" y="267" fill="#6b7280" textLength="67.2" lengthAdjust="spacingAndGlyphs">ECO&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="267" fill="#6b7280" textLength="218.4" lengthAdjust="spacingAndGlyphs">PACKAGE&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="267" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">AGENT&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="267" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">REASON&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="285" fill="#e5e7eb" font-weight="bold" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:14:33&#160;&#160;</text>
+<rect x="118.8" y="271" width="75.6" height="18" fill="#facc15"/>
+<text x="118.8" y="285" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WAITING&#160;</text>
+<text x="202.8" y="285" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="285" fill="#e5e7eb" font-weight="bold" textLength="210.0" lengthAdjust="spacingAndGlyphs">reqeusts&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="488.4" y="285" fill="#facc15" textLength="42.0" lengthAdjust="spacingAndGlyphs">×2&#160;&#160;&#160;</text>
+<text x="530.4" y="285" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="285" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Doesn&#x27;t&#160;exist&#160;(hallucinated&#160;name?)&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="303" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:13:14&#160;&#160;</text>
+<rect x="118.8" y="289" width="75.6" height="18" fill="#facc15"/>
+<text x="118.8" y="303" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
+<text x="202.8" y="303" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">winget&#160;&#160;</text>
+<text x="270.0" y="303" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">Git.Git&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="303" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="303" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Global&#160;/&#160;system-wide&#160;install&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="321" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:12:37&#160;&#160;</text>
+<text x="118.8" y="321" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="321" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="321" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">rich&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="321" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="321" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="339" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:12:37&#160;&#160;</text>
+<text x="118.8" y="339" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="339" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="339" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">httpx&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="339" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="339" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="357" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:12:00&#160;&#160;</text>
+<rect x="118.8" y="343" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="357" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="357" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="357" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">event-stream@3.3.6&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="357" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="357" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Known&#160;malicious&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="375" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:11:23&#160;&#160;</text>
+<rect x="118.8" y="361" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="375" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="375" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="375" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">python3-dateutil&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="375" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="375" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Known&#160;malicious&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="393" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:10:46&#160;&#160;</text>
+<rect x="118.8" y="379" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="393" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="393" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">script&#160;&#160;</text>
+<text x="270.0" y="393" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">https://example.com/setu…&#160;</text>
+<text x="530.4" y="393" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="393" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Remote&#160;script&#160;piped&#160;into&#160;a&#160;shell&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="411" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:10:09&#160;&#160;</text>
+<text x="118.8" y="411" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="411" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">cargo&#160;&#160;&#160;</text>
+<text x="270.0" y="411" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">tokio&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="411" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="411" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="429" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:10:09&#160;&#160;</text>
+<text x="118.8" y="429" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="429" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">cargo&#160;&#160;&#160;</text>
+<text x="270.0" y="429" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">serde&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="429" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="429" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="447" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:09:32&#160;&#160;</text>
+<rect x="118.8" y="433" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="447" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="447" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="447" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">flask-sqlalchemy-fastcac…&#160;</text>
+<text x="530.4" y="447" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="447" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Doesn&#x27;t&#160;exist&#160;(hallucinated&#160;name?)&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="465" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:08:55&#160;&#160;</text>
+<rect x="118.8" y="451" width="75.6" height="18" fill="#facc15"/>
+<text x="118.8" y="465" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
+<text x="202.8" y="465" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="465" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">typescript&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="465" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="465" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Global&#160;/&#160;system-wide&#160;install&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="483" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:08:18&#160;&#160;</text>
+<rect x="118.8" y="469" width="75.6" height="18" fill="#facc15"/>
+<text x="118.8" y="483" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;WARNED&#160;&#160;</text>
+<text x="202.8" y="483" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="483" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">internal-utils&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="483" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="483" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Extra&#160;index&#160;(dependency&#160;confusion)&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="501" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:07:41&#160;&#160;</text>
+<text x="118.8" y="501" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="501" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="501" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">create-vite@latest&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="501" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">codex&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="501" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Registry&#160;check&#160;passed&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="519" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:07:04&#160;&#160;</text>
+<rect x="118.8" y="505" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="519" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="519" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">script&#160;&#160;</text>
+<text x="270.0" y="519" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">https://get.example.dev/…&#160;</text>
+<text x="530.4" y="519" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="519" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Remote&#160;script&#160;piped&#160;into&#160;a&#160;shell&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="537" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:06:27&#160;&#160;</text>
+<text x="118.8" y="537" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="537" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="537" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">matplotlib&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="537" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="537" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="555" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:06:27&#160;&#160;</text>
+<text x="118.8" y="555" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="555" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="555" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">pandas&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="555" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="555" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="573" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:06:27&#160;&#160;</text>
+<text x="118.8" y="573" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="573" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">pypi&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="573" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">numpy&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="573" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">cursor&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="639.6" y="573" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<rect x="18.0" y="577" width="100.8" height="18" fill="#e5e7eb"/>
+<text x="18.0" y="591" fill="#0d1117" font-weight="bold" textLength="100.8" lengthAdjust="spacingAndGlyphs">▶&#160;01:05:50&#160;&#160;</text>
+<rect x="118.8" y="577" width="75.6" height="18" fill="#60a5fa"/>
+<text x="118.8" y="591" fill="#0d1117" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;CHANGED&#160;</text>
+<text x="202.8" y="591" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="591" fill="#e5e7eb" font-weight="bold" textLength="210.0" lengthAdjust="spacingAndGlyphs">crossenv&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="591" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="591" fill="#e5e7eb" textLength="319.2" lengthAdjust="spacingAndGlyphs">Known&#160;malicious&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="609" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:04:36&#160;&#160;</text>
+<text x="118.8" y="609" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="609" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="609" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">lodash&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="609" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="609" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="627" fill="#e5e7eb" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;&#160;01:04:36&#160;&#160;</text>
+<text x="118.8" y="627" fill="#4ade80" textLength="75.6" lengthAdjust="spacingAndGlyphs">&#160;ALLOWED&#160;</text>
+<text x="202.8" y="627" fill="#22d3ee" textLength="67.2" lengthAdjust="spacingAndGlyphs">npm&#160;&#160;&#160;&#160;&#160;</text>
+<text x="270.0" y="627" fill="#e5e7eb" textLength="218.4" lengthAdjust="spacingAndGlyphs">express&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="530.4" y="627" fill="#6b7280" textLength="109.2" lengthAdjust="spacingAndGlyphs">claude-code&#160;&#160;</text>
+<text x="639.6" y="627" fill="#6b7280" textLength="319.2" lengthAdjust="spacingAndGlyphs">Well-known&#160;package&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text x="18.0" y="717" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="18.0" y="735" fill="#e5e7eb" font-weight="bold" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#160;▶&#160;crossenv</text>
+<text x="740.4" y="735" fill="#6b7280" textLength="218.4" lengthAdjust="spacingAndGlyphs">claude-code&#160;·&#160;npm&#160;·&#160;01:05&#160;</text>
+<text x="43.2" y="753" fill="#f87171" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">BLOCKED</text>
+<text x="102.0" y="753" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;→&#160;&#160;</text>
+<text x="144.0" y="753" fill="#60a5fa" textLength="243.6" lengthAdjust="spacingAndGlyphs">C&#160;·&#160;change&#160;to&#160;a&#160;safer&#160;package</text>
+<text x="18.0" y="771" fill="#6b7280" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;Why&#160;&#160;</text>
+<text x="85.2" y="771" fill="#f87171" textLength="310.8" lengthAdjust="spacingAndGlyphs">crossenv&#160;is&#160;a&#160;known&#160;malicious&#160;package</text>
+<text x="396.0" y="771" fill="#6b7280" textLength="151.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;(Enter&#160;for&#160;more)</text>
+<text x="18.0" y="789" fill="#6b7280" textLength="67.2" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;Cmd&#160;&#160;</text>
+<text x="85.2" y="789" fill="#e5e7eb" textLength="873.6" lengthAdjust="spacingAndGlyphs">npm&#160;i&#160;crossenv&#160;--save-dev&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
 <text x="18.0" y="807" fill="#6b7280" textLength="940.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<text x="18.0" y="825" fill="#e5e7eb" font-weight="bold" textLength="16.8" lengthAdjust="spacingAndGlyphs">&#160;O</text>
-<text x="34.8" y="825" fill="#6b7280" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
-<text x="43.2" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">A</text>
-<text x="51.6" y="825" fill="#6b7280" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
-<text x="60.0" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">C</text>
-<text x="68.4" y="825" fill="#6b7280" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
-<text x="76.8" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">B</text>
-<text x="85.2" y="825" fill="#6b7280" textLength="84.0" lengthAdjust="spacingAndGlyphs">&#160;answer&#160;&#160;&#160;</text>
-<text x="169.2" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">F</text>
-<text x="177.6" y="825" fill="#6b7280" textLength="84.0" lengthAdjust="spacingAndGlyphs">&#160;filter&#160;&#160;&#160;</text>
-<text x="261.6" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">L</text>
-<text x="270.0" y="825" fill="#6b7280" textLength="100.8" lengthAdjust="spacingAndGlyphs">&#160;open&#160;log&#160;&#160;&#160;</text>
-<text x="370.8" y="825" fill="#e5e7eb" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">Q</text>
-<text x="379.2" y="825" fill="#6b7280" textLength="42.0" lengthAdjust="spacingAndGlyphs">&#160;quit</text>
+<text x="18.0" y="825" fill="#facc15" font-weight="bold" textLength="210.0" lengthAdjust="spacingAndGlyphs">&#160;&#160;press&#160;a&#160;key&#160;shown&#160;above</text>
 </g></svg>

@@ -141,6 +141,29 @@ def cmd_config(a):
     return 0
 
 
+def cmd_export(a):
+    """Save every record to a CSV file (opens in Excel / Google Sheets)."""
+    import csv
+    from datetime import datetime
+    from .rules import LABELS
+    events, decided = dashboard.split(store.read_events(0)[0])
+    out = Path(a.output) if a.output else Path.cwd() / f"package-catcher-{datetime.now():%Y-%m-%d}.csv"
+    names = {"override": "override once", "always": "always allow", "change": "change", "block": "keep blocked"}
+    with open(out, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["time", "verdict", "your decision", "package", "version", "ecosystem", "agent", "reason",
+                    "details", "command", "folder"])
+        for e in events:
+            found = [x for x in e.get("findings", []) if x["severity"] != "info"] or e.get("findings", [])
+            w.writerow([datetime.fromtimestamp(e["ts"]).strftime("%Y-%m-%d %H:%M:%S"), e["verdict"],
+                        names.get(decided.get(e.get("command_id")), ""), e["package"], e.get("version") or "",
+                        e["ecosystem"], e.get("agent", ""), "; ".join(LABELS.get(x["code"], x["code"]) for x in found),
+                        "; ".join(x["reason"] for x in found), " ; ".join(e.get("command", "").splitlines()),
+                        e.get("cwd", "")])
+    print(f"Saved {len(events)} records to {out}")
+    return 0
+
+
 def cmd_reset(a):
     if store.EVENTS.exists():
         backup = store.EVENTS.with_suffix(f".{int(time.time())}.jsonl")
@@ -251,6 +274,8 @@ def main(argv=None) -> int:
     s.add_argument("value", nargs="?")
     sub.add_parser("reset", help="start counters from zero (old log is kept)")
     sub.add_parser("open", help="open the dashboard in a new terminal window")
+    s = sub.add_parser("export", help="save all records to a CSV file")
+    s.add_argument("output", nargs="?", help="file to write (default package-catcher-DATE.csv here)")
     for name in ("install-hook", "uninstall-hook"):
         s = sub.add_parser(name, help=f"{name.split('-')[0]} the Claude Code hook in ~/.claude/settings.json")
         s.add_argument("--settings", help="settings.json to edit (default ~/.claude/settings.json)")
@@ -271,7 +296,7 @@ def main(argv=None) -> int:
         launcher.launch_dashboard(force=True)
         return 0
     handlers = {"check": cmd_check, "demo": cmd_demo, "mode": cmd_mode, "override": cmd_decide,
-                "always": cmd_decide, "change": cmd_decide, "keep": cmd_decide, "config": cmd_config, "reset": cmd_reset,
+                "always": cmd_decide, "change": cmd_decide, "keep": cmd_decide, "config": cmd_config, "reset": cmd_reset, "export": cmd_export,
                 "install-hook": cmd_install_hook, "uninstall-hook": cmd_uninstall_hook}
     if a.cmd in handlers:
         return handlers[a.cmd](a)

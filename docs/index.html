@@ -139,7 +139,7 @@
       <a class="btn primary" href="#start">Get started</a>
       <a class="btn" href="https://github.com/wardust007/package-catcher">★ View on GitHub</a>
     </div>
-    <div class="shot"><img src="dashboard.svg" alt="The Package Catcher dashboard: counters for caught, allowed, warned and blocked installs, reasons, and a live feed"></div>
+    <div class="shot"><img src="dashboard.svg" alt="The Package Catcher dashboard: counters for caught, allowed, warned and blocked installs that double as filters, a live feed, and details of the selected install"></div>
   </div>
 </header>
 
@@ -170,7 +170,7 @@
 <section id="keys">
   <div class="wrap">
     <h2>Blocked? Decide with one key.</h2>
-    <p class="sub">The agent pauses, the dashboard flashes <b>DECISION NEEDED</b> with a countdown, and you press:</p>
+    <p class="sub">The agent pauses, a <b>⚠ BLOCKED</b> banner shows the package, the reason and a countdown, and you press:</p>
     <div class="keys">
       <div class="key"><span class="cap" style="background:var(--mag)">O</span><h3>Override once</h3><p>Let this install run, just this time.</p></div>
       <div class="key"><span class="cap" style="background:var(--mag)">A</span><h3>Always allow</h3><p>Let it run and add it to your allowlist.</p></div>
@@ -178,7 +178,7 @@
       <div class="key"><span class="cap" style="background:var(--red)">B</span><h3>Keep blocked</h3><p>Nothing installs. The agent stops and asks you.</p></div>
     </div>
     <p class="note">No answer in 45 seconds? It picks <b>Change</b> for you. Away from the dashboard? Type
-      <code>override</code>, <code>always</code>, <code>change</code> or <code>keep</code> in any terminal.</p>
+      <code>override</code>, <code>always</code>, <code>change</code> or <code>keep</code> in any terminal.<br>Browsing: <b>1–4</b> filter by the counters, <b>↑↓</b> select a package, <b>Enter</b> shows its full details, <b>/</b> searches, <b>A</b> allowlists the selected package. Blocks also show a desktop pop-up.</p>
   </div>
 </section>
 

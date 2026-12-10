@@ -10,6 +10,7 @@ and the error goes to ~/.package-catcher/errors.log.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 import traceback
@@ -76,6 +77,18 @@ def run() -> int:
             except Exception as e:
                 store.log_error(f"hook: dashboard launch failed: {e}")
 
+        if result["verdict"] == "blocked" and cfg.get("desktop_popup", True) and not os.environ.get("PKGCATCH_NO_POPUP"):
+            try:
+                from . import notify
+                from .rules import LABELS
+                b = next(e for e in result["events"] if e["verdict"] == "blocked")
+                code = next((f["code"] for f in b.get("findings", []) if f["severity"] == "block"), "")
+                notify.popup(f"Package Catcher blocked {b['package']}",
+                             f"{LABELS.get(code, code)}. Choose O / A / C / B in the dashboard."
+                             if blocking else f"{LABELS.get(code, code)} (monitor mode: allowed).")
+            except Exception as e:
+                store.log_error(f"hook: popup failed: {e}")
+
         # how long we can wait for the user, staying well inside the hook timeout
         wait_s = 0.0
         if blocking and (launched or launcher.dashboard_running() or launcher.dashboard_launching()):
@@ -96,7 +109,12 @@ def run() -> int:
             return 0
 
         cid = result["command_id"]
-        decision = decisions.wait(cid, wait_s) if wait_s >= 3 else None
+        def keep_dashboard_open():
+            # the dashboard may have been closed just as this block came in: open it again
+            if cfg.get("auto_open_dashboard", True) and not launcher.dashboard_running()                     and not launcher.dashboard_launching():
+                launcher.launch_dashboard()
+
+        decision = decisions.wait(cid, wait_s, on_tick=keep_dashboard_open) if wait_s >= 3 else None
         if decision is None:
             action = cfg.get("on_timeout", "change")
             action = action if action in ("change", "block") else "change"
